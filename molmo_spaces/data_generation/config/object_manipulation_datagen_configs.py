@@ -857,3 +857,99 @@ class RUMPickAndPlaceMultiDataGenConfig(PickAndPlaceDataGenConfig):
     @property
     def tag(self) -> str:
         return "pnpmulti_bench"
+
+
+@register_config("FrankaOpenBathroomDataGenConfig")
+class FrankaOpenBathroomDataGenConfig(OpeningBaseConfig):
+    """Data generation config for Franka open task focusing on Bathroom objects."""
+
+    scene_dataset: str = "ithor"
+    data_split: str = "train"
+    robot_config: BaseRobotConfig = FrankaRobotConfig()
+    camera_config: FrankaOmniPurposeCameraSystem = FrankaOmniPurposeCameraSystem()
+    task_sampler_config: OpenTaskSamplerConfig = OpenTaskSamplerConfig(
+        task_sampler_class=OpenTaskSampler,
+        target_initial_state_open_percentage=0,
+        pickup_types=["Laundry_Hamper", "LaundryHamper", "Toilet", "showerdoor"],
+    )
+    policy_config: BasePolicyConfig = OpenClosePlannerPolicyConfig()
+    task_horizon: int | None = 200
+    output_dir: Path = ASSETS_DIR / "experiment_output" / "datagen" / "open_bathroom_v1"
+
+    @property
+    def tag(self) -> str:
+        return "franka_open_bathroom_datagen"
+
+
+@register_config("FrankaOpenBedroomDataGenConfig")
+class FrankaOpenBedroomDataGenConfig(OpeningBaseConfig):
+    """Data generation config for Franka open task focusing on Bedroom objects."""
+
+    scene_dataset: str = "ithor"
+    data_split: str = "train"
+    robot_config: BaseRobotConfig = FrankaRobotConfig()
+    camera_config: FrankaOmniPurposeCameraSystem = FrankaOmniPurposeCameraSystem()
+    task_sampler_config: OpenTaskSamplerConfig = OpenTaskSamplerConfig(
+        task_sampler_class=OpenTaskSampler,
+        target_initial_state_open_percentage=0,
+        pickup_types=["drawer", "Safe", "Desk", "Dresser"],
+    )
+    policy_config: BasePolicyConfig = OpenClosePlannerPolicyConfig()
+    task_horizon: int | None = 200
+    output_dir: Path = ASSETS_DIR / "experiment_output" / "datagen" / "open_bedroom_v1"
+
+    @property
+    def tag(self) -> str:
+        return "franka_open_bedroom_datagen"
+
+
+@register_config("FrankaOpenKitchenDataGenConfig")
+class FrankaOpenKitchenDataGenConfig(OpeningBaseConfig):
+    """Data generation config for Franka open task focusing on Kitchen objects."""
+
+    scene_dataset: str = "ithor"
+    data_split: str = "train"
+    robot_config: BaseRobotConfig = FrankaRobotConfig()
+    camera_config: FrankaOmniPurposeCameraSystem = FrankaOmniPurposeCameraSystem()
+    task_sampler_config: OpenTaskSamplerConfig = OpenTaskSamplerConfig(
+        task_sampler_class=OpenTaskSampler,
+        target_initial_state_open_percentage=0,
+        pickup_types=["cabinet", "Microwave", "dishwasher", "Fridge", "oven"],
+    )
+    policy_config: BasePolicyConfig = OpenClosePlannerPolicyConfig()
+    task_horizon: int | None = 200
+    output_dir: Path = ASSETS_DIR / "experiment_output" / "datagen" / "open_kitchen_v1"
+
+    @property
+    def tag(self) -> str:
+        return "franka_open_kitchen_datagen"
+
+
+@register_config("FrankaOpenLivingRoomDataGenConfig")
+class FrankaOpenLivingRoomDataGenConfig(OpeningBaseConfig):
+    """Data generation config for Franka open task focusing on LivingRoom objects."""
+
+    scene_dataset: str = "ithor"
+    data_split: str = "train"
+    robot_config: BaseRobotConfig = FrankaRobotConfig()
+    camera_config: FrankaOmniPurposeCameraSystem = FrankaOmniPurposeCameraSystem()
+    task_sampler_config: OpenTaskSamplerConfig = OpenTaskSamplerConfig(
+        task_sampler_class=OpenTaskSampler,
+        target_initial_state_open_percentage=0,
+        pickup_types=[
+            "SideTable",
+            "Side_Table",
+            "ShelvingUnit",
+            "CoffeeTable",
+            "Laptop",
+            "Shelving_Unit",
+            "Coffee_Table",
+        ],
+    )
+    policy_config: BasePolicyConfig = OpenClosePlannerPolicyConfig()
+    task_horizon: int | None = 200
+    output_dir: Path = ASSETS_DIR / "experiment_output" / "datagen" / "open_livingroom_v1"
+
+    @property
+    def tag(self) -> str:
+        return "franka_open_livingroom_datagen"
